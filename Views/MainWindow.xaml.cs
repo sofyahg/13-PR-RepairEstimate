@@ -5,9 +5,9 @@ namespace RepairEstimate.Views;
 
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    public MainWindow(NavigationViewModel navigation)
     {
         InitializeComponent();
-        DataContext = new EstimateViewModel();
+        DataContext = navigation;
     }
 }
