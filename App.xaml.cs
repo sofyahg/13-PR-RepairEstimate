@@ -1,4 +1,5 @@
 using System.Windows;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using RepairEstimate.Services;
 using RepairEstimate.ViewModels;
@@ -18,7 +19,7 @@ public partial class App : Application
             .AddSingleton<NavigationViewModel>()
             .AddSingleton<MaterialRepository>()
             .AddSingleton<IDialogService, WpfDialogService>()
-            .AddTransient<EstimateDbContext>()
+            .AddDbContextFactory<EstimateDbContext>()
             .AddSingleton<AddMaterialViewModel>()
             .AddSingleton<EditMaterialViewModel>()
             .AddSingleton<DashboardViewModel>()

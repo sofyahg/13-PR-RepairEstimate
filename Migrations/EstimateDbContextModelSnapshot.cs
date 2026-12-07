@@ -43,7 +43,8 @@ namespace RepairEstimate.Migrations
 
                     b.Property<string>("Unit")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
 
                     b.Property<decimal>("UnitPrice")
                         .HasPrecision(28, 18)

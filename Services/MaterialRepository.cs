@@ -1,7 +1,6 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using RepairEstimate.Models;
 
 namespace RepairEstimate.Services;
@@ -10,13 +9,13 @@ public sealed partial class MaterialRepository : ObservableObject
 {
     private readonly ObservableCollection<MaterialItem> materials = new();
 
-    private readonly IServiceScopeFactory scopeFactory;
+    private readonly IDbContextFactory<EstimateDbContext> contextFactory;
 
     public ReadOnlyObservableCollection<MaterialItem> Materials { get; }
 
-    public MaterialRepository(IServiceScopeFactory scopeFactory)
+    public MaterialRepository(IDbContextFactory<EstimateDbContext> contextFactory)
     {
-        this.scopeFactory = scopeFactory;
+        this.contextFactory = contextFactory;
         Materials = new ReadOnlyObservableCollection<MaterialItem>(materials);
     }
 
@@ -31,8 +30,7 @@ public sealed partial class MaterialRepository : ObservableObject
         if (IsLoaded)
             return;
 
-        await using var scope = scopeFactory.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<EstimateDbContext>();
+        await using var db = await contextFactory.CreateDbContextAsync();
         await db.Database.MigrateAsync();
         var rows = await db.Materials.AsNoTracking().OrderBy(item => item.Id).ToListAsync();
         materials.Clear();
@@ -43,8 +41,7 @@ public sealed partial class MaterialRepository : ObservableObject
 
     public async Task SaveAsync(MaterialItem material)
     {
-        await using var scope = scopeFactory.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<EstimateDbContext>();
+        await using var db = await contextFactory.CreateDbContextAsync();
         if (material.Id == 0)
         {
             db.Materials.Add(material);
@@ -55,15 +52,16 @@ public sealed partial class MaterialRepository : ObservableObject
 
         var original = materials.First(item => item.Id == material.Id);
         var index = materials.IndexOf(original);
-        db.Materials.Update(material);
+        var stored = await db.Materials.FindAsync(material.Id)
+            ?? throw new InvalidOperationException("Материал больше не существует в базе.");
+        db.Entry(stored).CurrentValues.SetValues(material);
         await db.SaveChangesAsync();
         materials[index] = material;
     }
 
     public async Task DeleteAsync(MaterialItem material)
     {
-        await using var scope = scopeFactory.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<EstimateDbContext>();
+        await using var db = await contextFactory.CreateDbContextAsync();
         db.Materials.Remove(material);
         await db.SaveChangesAsync();
         materials.Remove(material);

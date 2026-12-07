@@ -5,6 +5,10 @@ namespace RepairEstimate.Services;
 
 public sealed class EstimateDbContext : DbContext
 {
+    public EstimateDbContext() { }
+
+    public EstimateDbContext(DbContextOptions<EstimateDbContext> options) : base(options) { }
+
     public DbSet<MaterialItem> Materials => Set<MaterialItem>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
@@ -17,6 +21,7 @@ public sealed class EstimateDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
+        builder.Entity<MaterialItem>().Property(item => item.Unit).HasMaxLength(32);
         builder.Entity<MaterialItem>().Property(item => item.Quantity).HasPrecision(28, 18);
         builder.Entity<MaterialItem>().Property(item => item.UnitPrice).HasPrecision(28, 18);
 
