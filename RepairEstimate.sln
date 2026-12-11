@@ -5,6 +5,10 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RepairEstimate", "RepairEstimate.csproj", "{79BCC4DD-B3BE-4AC0-8085-277C0AED8C34}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RepairEstimate.Tests", "Tests\RepairEstimate.Tests.csproj", "{B0E7854D-E26E-480E-A8DC-51A005A97F60}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,8 +31,23 @@ Global
 		{79BCC4DD-B3BE-4AC0-8085-277C0AED8C34}.Release|x64.Build.0 = Release|Any CPU
 		{79BCC4DD-B3BE-4AC0-8085-277C0AED8C34}.Release|x86.ActiveCfg = Release|Any CPU
 		{79BCC4DD-B3BE-4AC0-8085-277C0AED8C34}.Release|x86.Build.0 = Release|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Debug|x64.Build.0 = Debug|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Debug|x86.Build.0 = Debug|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Release|x64.ActiveCfg = Release|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Release|x64.Build.0 = Release|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Release|x86.ActiveCfg = Release|Any CPU
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B0E7854D-E26E-480E-A8DC-51A005A97F60} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

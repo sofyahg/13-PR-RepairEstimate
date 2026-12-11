@@ -9,13 +9,13 @@ namespace RepairEstimate.ViewModels;
 
 public sealed partial class DashboardViewModel : ObservableObject
 {
-    private readonly MaterialRepository repository;
+    private readonly IMaterialRepository repository;
     private readonly NavigationViewModel navigation;
     private readonly AddMaterialViewModel addPage;
     private readonly EditMaterialViewModel editPage;
     private readonly IDialogService dialogs;
 
-    public DashboardViewModel(MaterialRepository repository, NavigationViewModel navigation,
+    public DashboardViewModel(IMaterialRepository repository, NavigationViewModel navigation,
         AddMaterialViewModel addPage, EditMaterialViewModel editPage, IDialogService dialogs)
     {
         this.repository = repository;

@@ -8,11 +8,11 @@ namespace RepairEstimate.ViewModels;
 
 public abstract partial class MaterialEditorViewModel : ObservableObject
 {
-    private readonly MaterialRepository repository;
+    private readonly IMaterialRepository repository;
     private readonly IDialogService dialogs;
     private int materialId;
 
-    protected MaterialEditorViewModel(MaterialRepository repository,
+    protected MaterialEditorViewModel(IMaterialRepository repository,
         NavigationViewModel navigation, IDialogService dialogs)
     {
         this.repository = repository;
@@ -96,14 +96,14 @@ public abstract partial class MaterialEditorViewModel : ObservableObject
     }
 }
 
-public sealed class AddMaterialViewModel(MaterialRepository repository,
+public sealed class AddMaterialViewModel(IMaterialRepository repository,
     NavigationViewModel navigation, IDialogService dialogs)
     : MaterialEditorViewModel(repository, navigation, dialogs)
 {
     public override string Title => "Добавление материала";
 }
 
-public sealed class EditMaterialViewModel(MaterialRepository repository,
+public sealed class EditMaterialViewModel(IMaterialRepository repository,
     NavigationViewModel navigation, IDialogService dialogs)
     : MaterialEditorViewModel(repository, navigation, dialogs)
 {

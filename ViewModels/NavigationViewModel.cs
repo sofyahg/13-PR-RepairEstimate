@@ -6,15 +6,15 @@ namespace RepairEstimate.ViewModels;
 
 public sealed partial class NavigationViewModel : ObservableObject
 {
-    private readonly MaterialRepository repository;
+    private readonly IMaterialRepository repository;
     private readonly Stack<ObservableObject> history = new();
 
-    public NavigationViewModel(MaterialRepository repository)
+    public NavigationViewModel(IMaterialRepository repository)
     {
         this.repository = repository;
         repository.PropertyChanged += (_, args) =>
         {
-            if (args.PropertyName == nameof(MaterialRepository.IsBusy))
+            if (args.PropertyName == nameof(IMaterialRepository.IsBusy))
                 BackCommand.NotifyCanExecuteChanged();
         };
     }

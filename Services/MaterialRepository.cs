@@ -5,7 +5,7 @@ using RepairEstimate.Models;
 
 namespace RepairEstimate.Services;
 
-public sealed partial class MaterialRepository : ObservableObject
+public sealed partial class MaterialRepository : ObservableObject, IMaterialRepository
 {
     private readonly ObservableCollection<MaterialItem> materials = new();
 

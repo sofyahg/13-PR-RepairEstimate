@@ -17,7 +17,7 @@ public partial class App : Application
 
         services = new ServiceCollection()
             .AddSingleton<NavigationViewModel>()
-            .AddSingleton<MaterialRepository>()
+            .AddSingleton<IMaterialRepository, MaterialRepository>()
             .AddSingleton<IDialogService, WpfDialogService>()
             .AddDbContextFactory<EstimateDbContext>()
             .AddSingleton<AddMaterialViewModel>()
